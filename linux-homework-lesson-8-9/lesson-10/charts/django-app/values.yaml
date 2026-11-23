@@ -1,0 +1,46 @@
+
+# Docker-образ Django
+image:
+  repository: "482716395028.dkr.ecr.us-west-2.amazonaws.com/lesson-7-ecr"
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+# Кількість подів до налаштування HPA
+replicaCount: 2
+
+# Налаштування сервісу
+service:
+  type: LoadBalancer
+  port: 80
+  targetPort: 8000
+
+# Автоматичне масштабування
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+# Ресурси контейнера
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+# Змінні середовища Django
+config:
+  POSTGRES_HOST: "postgresql.default.svc.cluster.local"
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "django_db"
+  POSTGRES_USER: "django_user"
+  DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,.elb.amazonaws.com"
+
+# Ingress не використовуємо
+ingress:
+  enabled: false
+
+postgres:
+  password: "django_pass_2026"
