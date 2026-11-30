@@ -1,0 +1,13 @@
+applications:
+  - name: django-app
+    project: default
+    repoURL: https://github.com/voitovychn-lab/linux-homework.git
+    targetRevision: final-project
+    path: 10/linux-homework-lesson-db-module/linux-homework-lesson-8-9/lesson-10/charts/django-app
+    namespace: default
+    releaseName: django-app
+
+repositories:
+  - name: django-repository
+    url: https://github.com/voitovychn-lab/linux-homework.git
+    type: git
